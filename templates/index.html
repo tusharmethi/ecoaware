@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoAware – Carbon Footprint Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="leaf">🌿</span>
+    <span>EcoAware</span>
+  </div>
+  <nav>
+    <a href="#tracker">Track</a>
+    <a href="#results">Results</a>
+    <a href="#tips">Tips</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Carbon Footprint Tracker</p>
+    <h1>How heavy is<br/><em>your day</em><br/>on the planet?</h1>
+    <p class="sub">Log your daily activities and get your personalized carbon score with eco-recommendations.</p>
+    <a href="#tracker" class="cta-btn">Start Tracking ↓</a>
+  </div>
+  <div class="hero-visual">
+    <div class="earth-ring">
+      <div class="earth">🌍</div>
+    </div>
+    <div class="stat-float s1"><span>27kg</span><small>avg daily CO₂</small></div>
+    <div class="stat-float s2"><span>🌳</span><small>1 tree = 22kg/yr</small></div>
+  </div>
+</section>
+
+<!-- TRACKER FORM -->
+<section class="tracker" id="tracker">
+  <h2>Log Your Day</h2>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="transport">🚗 Transport</button>
+    <button class="tab" data-tab="food">🍽 Food</button>
+    <button class="tab" data-tab="energy">⚡ Energy</button>
+    <button class="tab" data-tab="shopping">🛍 Shopping</button>
+  </div>
+
+  <!-- Transport Tab -->
+  <div class="tab-content active" id="tab-transport">
+    <div class="form-grid">
+      <div class="field">
+        <label>Mode of Transport</label>
+        <select id="transport_mode">
+          <option value="car_petrol">Car – Petrol</option>
+          <option value="car_diesel">Car – Diesel</option>
+          <option value="car_electric">Car – Electric</option>
+          <option value="motorcycle">Motorcycle</option>
+          <option value="bus">Bus</option>
+          <option value="train">Train / Metro</option>
+          <option value="flight">Flight</option>
+          <option value="bike">Bicycle</option>
+          <option value="walking">Walking</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Distance Travelled (km)</label>
+        <input type="number" id="transport_km" min="0" value="0" placeholder="e.g. 20"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Food Tab -->
+  <div class="tab-content" id="tab-food">
+    <p class="tab-hint">Enter approximate quantity consumed today (in kg or standard servings ~0.15kg)</p>
+    <div class="food-grid">
+      <div class="food-item">
+        <label>🥩 Beef</label>
+        <input type="number" id="food_beef" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+      <div class="food-item">
+        <label>🥓 Pork</label>
+        <input type="number" id="food_pork" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+      <div class="food-item">
+        <label>🍗 Chicken</label>
+        <input type="number" id="food_chicken" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+      <div class="food-item">
+        <label>🐟 Fish</label>
+        <input type="number" id="food_fish" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+      <div class="food-item">
+        <label>🥚 Eggs</label>
+        <input type="number" id="food_eggs" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+      <div class="food-item">
+        <label>🥛 Dairy</label>
+        <input type="number" id="food_dairy" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+      <div class="food-item">
+        <label>🥦 Vegetables</label>
+        <input type="number" id="food_vegetables" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+      <div class="food-item">
+        <label>🍎 Fruits</label>
+        <input type="number" id="food_fruits" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+      <div class="food-item">
+        <label>🌾 Grains</label>
+        <input type="number" id="food_grains" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+      <div class="food-item">
+        <label>🫘 Legumes</label>
+        <input type="number" id="food_legumes" min="0" step="0.05" value="0"/>
+        <small>kg</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Energy Tab -->
+  <div class="tab-content" id="tab-energy">
+    <div class="form-grid">
+      <div class="field">
+        <label>Electricity Used (kWh)</label>
+        <input type="number" id="electricity_kwh" min="0" step="0.1" value="0" placeholder="e.g. 5"/>
+        <small class="hint">Avg Indian home: ~4–8 kWh/day</small>
+      </div>
+      <div class="field">
+        <label>LPG Used (kg)</label>
+        <input type="number" id="lpg_kg" min="0" step="0.1" value="0" placeholder="e.g. 0.1"/>
+        <small class="hint">14.2kg cylinder ÷ ~45 days = ~0.31 kg/day</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Tab -->
+  <div class="tab-content" id="tab-shopping">
+    <p class="tab-hint">Items purchased today (count)</p>
+    <div class="food-grid">
+      <div class="food-item">
+        <label>👕 Clothing</label>
+        <input type="number" id="shop_clothing" min="0" value="0"/>
+        <small>items</small>
+      </div>
+      <div class="food-item">
+        <label>📱 Electronics</label>
+        <input type="number" id="shop_electronics" min="0" value="0"/>
+        <small>items</small>
+      </div>
+      <div class="food-item">
+        <label>🛋 Furniture</label>
+        <input type="number" id="shop_furniture" min="0" value="0"/>
+        <small>items</small>
+      </div>
+      <div class="food-item">
+        <label>📚 Books</label>
+        <input type="number" id="shop_books" min="0" value="0"/>
+        <small>items</small>
+      </div>
+      <div class="food-item">
+        <label>🧴 Plastic Products</label>
+        <input type="number" id="shop_plastic" min="0" value="0"/>
+        <small>items</small>
+      </div>
+    </div>
+  </div>
+
+  <button class="calculate-btn" onclick="calculate()">
+    <span>Calculate My Footprint</span>
+    <span class="btn-icon">→</span>
+  </button>
+</section>
+
+<!-- RESULTS -->
+<section class="results hidden" id="results">
+  <div class="results-header">
+    <h2>Your Carbon Report</h2>
+    <span id="result-timestamp" class="timestamp"></span>
+  </div>
+
+  <div class="score-card">
+    <div class="grade-circle" id="grade-circle">
+      <span id="grade-letter">A</span>
+    </div>
+    <div class="score-info">
+      <div class="total-co2" id="total-co2">0.00 kg CO₂</div>
+      <div class="grade-label" id="grade-label">Eco Champion</div>
+      <div class="annual" id="annual-proj"></div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-box">
+      <h3>Breakdown by Category</h3>
+      <canvas id="donutChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <h3>Category Comparison (kg CO₂)</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+  </div>
+
+  <div class="breakdown-bars" id="breakdown-bars"></div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section class="tips hidden" id="tips">
+  <h2>🌱 Eco Recommendations</h2>
+  <div class="recs-grid" id="recs-grid"></div>
+  <div class="action-row">
+    <button onclick="resetForm()" class="reset-btn">← Track Another Day</button>
+    <button onclick="window.print()" class="print-btn">📄 Save Report</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>EcoAware · Built by Tushar Methi · CSE 2027 · Poornima University</p>
+  <p><small>Emission factors sourced from IPCC, EPA, and India-specific energy data.</small></p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
